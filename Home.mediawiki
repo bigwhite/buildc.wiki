@@ -1,0 +1,149 @@
+==简介==
+buildc是一个C语言项目构建管理辅助工具(需python版本[2.4.3, 3.0.0), sed和gawk)。
+
+buildc目前主要实现了三个功能：
+#第三方依赖库的远程获取和本地管理
+#根据目标主机环境、目标主机本地缓存的第三方库情况以及项目本身所依赖的第三方库的最新配置，自动生成一份包含了依赖库环境变量信息的Make.rules文件，或重新更新已有Make.rules文件(上一次由buildc生成的)。项目中的Makefile只需包含(include)Make.rules文件并使用该文件中的变量即可。
+#生成安装工程，构建、清理和上传安装包
+
+==最新更新==
+* 2013-05-10 [http://buildc.googlecode.com/files/buildc-0.3.0.tar.gz buildc-0.3.0]发布
+** 重新定义buildc cache init/update/upgrade/remove各命令的语义
+** 重新定义buildc config make的命令语义
+** 利用OO范型对局部代码进行重构
+
+* 2013-05-10 [http://buildc.googlecode.com/files/buildc-0.2.3.tar.gz buildc-0.2.3]发布
+** 执行cache upgrade时增加对.buildc.rc中repository特征文件存在性的验证
+** 执行config make时增加对Make.rules文件是否为空的判断
+** 执行pack source时，添加VERSION文件，记录打包的上下文信息。
+
+* 2013-04-02 fork a copy to https://github.com/bigwhite/buildc.git.
+
+* 2013-01-15 [http://buildc.googlecode.com/files/buildc-0.2.2.tar.gz buildc-0.2.2]发布
+** 增加buildc pack source --component=[src|deps|all]命令，用于创建源码与依赖文件包
+** 增加--ignore-error命令行参数，用于跳过一些可以忽略的错误。
+
+* 2012-12-06 [http://buildc.googlecode.com/files/buildc-0.2.1.tar.gz buildc-0.2.1]发布
+** 修正buildc pack --cmode=32-bit无法创建32位安装包的问题
+** 修正buildc cache相关命令与cmode的结合问题，修正后，buildc cache相关命令将根据--cmode的值对本地缓存中的相应库进行处理。如果不指定cmode的值，buildc将同时处理64-bit和32-bit库。
+
+* 2012-11-06 [http://buildc.googlecode.com/files/buildc-0.2.0.tar.gz buildc-0.2.0]发布
+** 支持将依赖的第三方库根据目标程序运行平台类别自动打包到最终的安装包中。
+
+* 2012-07-18 [http://buildc.googlecode.com/files/buildc-0.1.9.tar.gz buildc-0.1.9]发布
+** 支持将多个子工程打包到一个安装包中
+** 打包时自动生成VERSION文件
+** 去除make.rules.in中的DEBUG变量定义
+** 进一步细化模板例子
+
+* 2012-07-02 [http://buildc.googlecode.com/files/buildc-0.1.8.tar.gz buildc-0.1.8]发布
+** 删除Make.rules模板中的FOPTIMIZE变量
+** 为setup.py.in增加了backup功能、log facility等
+** 将setup.py中原install命令的参数full改为'all'；
+** 提供一个deps_check.py的更为详尽的参考实现
+
+* 2012-04-19 [http://buildc.googlecode.com/files/buildc-0.1.7.tar.gz buildc-0.1.7]发布
+** 修改buildc init的执行语义，只创建.buildc.rc
+** 增加buildc config init，负责创建buildc.cfg
+** 用buildc config make替代buildc config-make
+
+* 2012-04-19 [http://buildc.googlecode.com/files/buildc-0.1.6.tar.gz buildc-0.1.6]发布
+** 对buildc的代码结构进行调整
+** 修改了cache upgrade的实现
+
+* 2012-04-13 [http://buildc.googlecode.com/files/buildc-0.1.5.tar.gz buildc-0.1.5]发布
+** add STATIC_LIBS and DYNAMIC_LIBS
+** add SYSTEM_LIBS
+
+* 2012-04-12 [http://buildc.googlecode.com/files/buildc-0.1.4.tar.gz buildc-0.1.4]发布
+** fix a bug in command.execute when command executing result is over 256
+
+* 2012-4-10 [http://buildc.googlecode.com/files/buildc-0.1.3.tar.gz buildc-0.1.3]发布
+** 修改Make.rules.in模板
+** 修正一些bug
+
+* 2012-02-16 [http://buildc.googlecode.com/files/buildc-0.1.2.tar.gz buildc-0.1.2]发布
+** 增加安装包制作功能
+
+* 2012-02-08 [http://buildc.googlecode.com/files/buildc-0.1.1.tar.gz buildc-0.1.1]发布
+** Add setup.py and ChangeLog
+** fix some bugs
+
+* 2011-12-08 buildc第一个版本[http://buildc.googlecode.com/files/buildc-0.1.0.tar.gz 0.1.0]发布
+
+==使用前提==
+===源码工程构建功能使用前提===
+第三方库必须按特定规划集中存储在一个版本控制服务器中，每个第三方库的组织形式都像下面这样：
+<pre>
+package_name/
+      version/
+         CPU_MODE_OS/
+            include/
+            lib/
+</pre>
+
+*cpu - x86, sparc
+*mode - 64, 32
+*os - solaris, linux
+
+===安装工程创建、安装包构建功能使用前提===
+buildc支持安装工程(setup)创建、构建、清理与上传安装包，前提是安装工程符合下面目录组织结构：
+<pre>
+setup_project/
+      setup.cfg
+      distributions/
+         cn_foo_2.14.0.0_x86_linux_64bit.tar.gz
+      src/
+         setup.py
+         layout.cfg
+         README
+         app/
+         conf/
+         deps/
+           libevent.so
+           ... ...
+         scripts/
+           deps_check.py
+           env_gen.py
+         others/
+</pre>
+
+==安装==
+buildc的安装未采用标准python安装模式。
+
+安装步骤如下：
+* 下载最新发布包或svn export/checkout相关发布版本的源码
+* 在目标主机下执行setup.py（如果安装到默认路径下，需要root权限），buildc会被默认安装到/usr/share/buildc下面；在/usr/bin下会建立buildc可执行程序的符号链接；如果要指定安装路径，则可通过--prefix=INSTALL_PATH命令行参数指定。
+
+buildc安装后的目录结构如下：
+
+<pre>
+buildc*        脚本入口
+core/          核心逻辑
+utils/         工具库
+templates/     Make.rules.in、配置模板等
+ChangeLog      变更日志
+setup.py       安装和卸载脚本
+</pre>
+
+* 卸载方法 执行setup.py uninstall [--prefix=INSTALL_PATH]接口（如果卸载默认路径下的buildc，则需要root权限)
+
+==使用方法 ==
+参见xx。
+
+
+==其他==
+
+*更多有关buildc背景和使用的介绍请参加作者相关blog
+
+* [http://tonybai.com/2011/12/08/buildc-a-building-assistant-tool-for-c-app/ C语言项目构建管理辅助工具 - buildc]
+* [http://tonybai.com/2012/02/10/add-packing-feature-to-buildc/ 为buildc添加安装包制作相关功能]
+* [http://tonybai.com/2012/04/12/buildc-0-1-4-release/ buildc 0.1.4版本发布]
+* [http://tonybai.com/2012/04/13/buildc-0-1-5-release/ buildc 0.1.5版本发布]
+* [http://tonybai.com/2012/04/19/buildc-0-1-7-release/ buildc 0.1.7版本发布]
+* [http://tonybai.com/2012/07/02/buildc-0-1-8-release/ buildc 0.1.8版本发布]
+* [http://tonybai.com/2012/07/18/buildc-0-1-9-release/ buildc 0.1.9版本发布]
+* [http://tonybai.com/2012/11/06/buildc-0-2-0-release/ buildc 0.2.0版本发布]
+* [http://tonybai.com/2012/12/06/buildc-0-2-1-release/ buildc 0.2.1版本发布]
+* [http://tonybai.com/2013/01/15/buildc-0-2-2-release/ buildc 0.2.2版本发布]
+* [http://tonybai.com/2013/05/11/buildc-0-3-0-release/ buildc 0.3.0版本发布]
