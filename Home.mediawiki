@@ -7,13 +7,12 @@ buildc目前主要实现了三个功能：
 #生成安装工程，构建、清理和上传安装包
 
 ==最新更新==
+* 2013-07-15 发布buildc 0.3.1版本
+** 提高容错能力
+** 支持命令行变量
+** 支持指定项目构建配置文件
 
- * 2013-07-15 发布buildc 0.3.1版本
-   ** 提高容错能力
-   ** 支持命令行变量
-   ** 支持指定项目构建配置文件
-
- * 2013-06-20 发布buildc 0.3.0以及后续版本适用的user guide，在[https://code.google.com/p/buildc/wiki/buildc_user_guide_030 这里]。
+* 2013-06-20 发布buildc 0.3.0以及后续版本适用的user guide在[https://code.google.com/p/buildc/wiki/buildc_user_guide_030 这里]。
 
 * 2013-05-10 [http://buildc.googlecode.com/files/buildc-0.3.0.tar.gz buildc-0.3.0]发布
 ** 重新定义buildc cache init/update/upgrade/remove各命令的语义
