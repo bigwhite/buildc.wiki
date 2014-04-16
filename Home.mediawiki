@@ -9,12 +9,12 @@ buildc目前主要实现了三个功能：
 ==最新更新==
 
 * 2014-04-16 发布buildc 0.3.2版本
-   ** 增加SVN库版本变更的处理逻辑
-   ** 增加设置SVN的用户名和密码
-   ** 增加buildc pack build/source命令可输入参数user和passwd  
-   ** 增加打包时默认清除打包工程中src/lib目录
-   ** 增加打包时过滤掉.svn路径
-   ** 增加显示打包时make命令的输出信息
+** 增加SVN库版本变更的处理逻辑
+** 增加设置SVN的用户名和密码
+** 增加buildc pack build/source命令可输入参数user和passwd  
+** 增加打包时默认清除打包工程中src/lib目录
+** 增加打包时过滤掉.svn路径
+** 增加显示打包时make命令的输出信息
 
 * 2013-12-6 fix bug: 当库版本更新后，无法自动获取，生成Makefile失败
 
