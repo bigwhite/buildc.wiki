@@ -177,7 +177,27 @@ Buildc config make OK!
 
 </pre>
 
-这个命令不仅会在项目顶层目录下生成Make.rules文件，同时还会将项目在buildc.cfg中配置的依赖库从远程下载到本地，缓存在$HOME/buildc_libs中。
+这个命令不仅会在项目顶层目录下生成Make.rules文件，同时还会将项目在buildc.cfg中配置的依赖库从远程下载到本地，缓存在$HOME/buildc_libs中。 buildc_libs下面的结构如下：
+
+<pre>
+
+$ tree -L 2
+.
+|-- foo 
+|   |-- biz
+|   |-- instantclient
+|   |-- lcut
+|   |-- libevent
+|   |-- libexpat
+|   |-- libiconv
+|   |-- libmemcached
+|   |-- libz
+|   |-- openssl
+|   `-- snmp
+`-- bar
+    `-- sm_common
+
+</pre>
 
 现在你就可以执行make来构建您的项目了。
 

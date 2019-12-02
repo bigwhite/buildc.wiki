@@ -1,0 +1,73 @@
+
+== 1. 创建安装包工程 ==
+
+我们可以使用buildc创建一个空的安装包工程：
+
+<pre>
+$ buildc pack create --project sample_project
+Setup project [sample_project] create OK!
+</pre>
+
+buildc在当前目录下创建了一个sample_project目录，该目录下的内容如下：
+
+<pre>
+
+$ tree -F sample_project/
+sample_project/
+|-- distributions/
+|-- setup.cfg
+`-- src/
+    |-- README
+    |-- app/
+    |-- conf/
+    |-- deps/
+    |-- layout.cfg
+    |-- others/
+    |-- scripts/
+    |   |-- __init__.py
+    |   |-- deps_check.py
+    |   `-- env_gen.py*
+    `-- setup.py*
+
+</pre>
+
+== 2. 配置安装包工程 ==
+
+接下来，我们需要对安装包工程进行配置，我们主要配置的文件时setup.cfg:
+
+<pre>
+
+# -*- python -*-
+# ex: set syntax=python:
+
+distribution = {
+  "packname"    : "cn-foo",
+  "version"     : "2.14.0.1",
+}
+
+source = [
+  {"trunk" : "svn://10.10.15.56:4444/cn/trunk/foo", "binary_prefix" : "cn-foo"},
+]
+
+dependences = [
+  ("instantclient", "10.2.0.5.0", ["libclntsh.so", "libclntsh.so.10.1", "libnnz10.so"]),
+  #("instantclient", "10.2.0.5.0", []),
+  #("instantclient", "10.2.0.5.0"),
+]
+</pre>
+
+其中：
+
+* distribution.packname - 标识最终安装包的名字
+* distribution.version - 标识最终安装包的版本号
+* source.trunk - 指示该安装工程所需的源码工程的svn url
+* source.binary_prefix - 指出源码工程构建后所生成的二进制可执行文件的名字前缀
+
+== 3. 构建安装包 ==
+
+完成安装包的配置后，我们就可以执行下面命令构建安装包了：
+
+* 执行buildc pack build [–tag = YOUR_TAG_TO_BUILD ，即可构建安装包制作工程，在distributions 目录下得到构建好的安装包文件
+
+* 使用buildc pack upload --host=HOST --user=USERNAME --passwd=PASSWD --dir=REMOTEDIR --port=FTP_PORT 可以将安装包上传到指定服务器上
+
