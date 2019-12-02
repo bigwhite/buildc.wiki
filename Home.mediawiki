@@ -136,7 +136,7 @@ buildc的安装未采用标准python安装模式。
 buildc安装后的目录结构如下：
 
 <pre>
-buildc*        脚本入口
+buildc         脚本入口
 core/          核心逻辑
 utils/         工具库
 templates/     Make.rules.in、配置模板等
