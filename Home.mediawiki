@@ -148,8 +148,8 @@ setup.py       安装和卸载脚本
 
 ==使用方法 ==
 
-*[使用buildc构建安装包工程](https://github.com/bigwhite/buildc/wiki/%E4%BD%BF%E7%94%A8buildc%E6%9E%84%E5%BB%BA%E5%AE%89%E8%A3%85%E5%8C%85%E5%B7%A5%E7%A8%8B)
-*[使用buildc进行工程构](https://github.com/bigwhite/buildc/wiki/%E4%BD%BF%E7%94%A8buildc%E8%BF%9B%E8%A1%8C%E5%B7%A5%E7%A8%8B%E6%9E%84%E5%BB%BA)
+*[https://github.com/bigwhite/buildc/wiki/%E4%BD%BF%E7%94%A8buildc%E6%9E%84%E5%BB%BA%E5%AE%89%E8%A3%85%E5%8C%85%E5%B7%A5%E7%A8%8B 使用buildc构建安装包工程]
+*[https://github.com/bigwhite/buildc/wiki/%E4%BD%BF%E7%94%A8buildc%E8%BF%9B%E8%A1%8C%E5%B7%A5%E7%A8%8B%E6%9E%84%E5%BB%BA 使用buildc进行工程构建]
 
 ==其他==
 
