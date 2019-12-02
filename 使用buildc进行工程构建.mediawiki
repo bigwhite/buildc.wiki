@@ -31,3 +31,117 @@ external_repositories = [
 
 .buildc.rc主要用于配置该工作环境可能需要使用到的外部依赖仓库的信息，这些仓库信息逐一按照指定格式定义后，再放入external_repositories中即可。
 
+== 2. 本地缓存初始化 ==  
+
+buildc可以在本地建立一份依赖仓库各依赖库的信息地图，便于后续真正在本地加了你依赖库的缓存时使用：
+
+<pre>
+
+$ buildc cache init
+===>Begin init repository [http://10.10.0.156:6666/foo]
+<=== End init repository [http://10.10.0.156:6666/foo]
+
+===>Begin init repository [http://10.10.0.156:6667/bar]
+<=== End init repository [http://10.10.0.156:6667/bar]
+Buildc cache initialization OK!
+</pre>
+
+执行该命令后，buildc会建立$HOME/.buildc.repository文件，其内容类似如下结构：
+
+<pre>
+http://10.10.0.156:6666/foo
+  mysql
+    5.5.59
+      sparc_64_solaris    none
+      x86_64_linux    none
+  libz
+    1.2.7
+      sparc_32_solaris    none
+      sparc_64_solaris    none
+      x86_32_linux    none
+      x86_32_solaris    none
+      x86_64_linux    none
+      x86_64_solaris    none
+
+http://10.10.0.156:6667/bar
+  gettext
+    0.18.3
+      sparc_64_solaris    none
+      x86_64_linux    none
+      x86_64_solaris    none
+  glib-2.0
+    2.14.6
+      sparc_64_solaris    none
+      x86_64_linux    none
+      x86_64_solaris    none
+  hiredis
+    0.13.3
+      x86_64_linux    none
+</pre>
+
+* 如果依赖的仓库中的依赖库发生变化（比如新增版本、新增依赖库），可以通过buildc cache update同步更新.buildc.repository文件；
+* 如果.buildc.rc发生变化，可以通过buildc cache upgrade更新本地的.buildc.repository文件;
+* 通过buildc cache remove可以删除本地的.buildc.repository文件。
+
+## 项目配置与构建
+
+接下来我们来为每个要使用buildc进行构建的项目做一些相关配置。
+
+首先在某个项目A下初始化该项目的buildc配置文件：
+
+<pre>
+$ buildc config init
+Copy /usr/share/buildc/templates/buildc.cfg.in to ./buildc.cfg OK!
+Please config buildc.cfg before you use [buildc config make] command!
+</pre>
+
+上述命令在A项目的顶层目录下创建了一个buildc.cfg的文件，文件的初始内容如下:
+
+<pre>
+# -*- python -*-
+# ex: set syntax=python:
+
+#(proj_name, version, author)
+project = ('foo', '1.3.1.67', 'tonybai')
+
+# [(libname, libversion, [archives*])*]
+external_libs = [
+    ("snmp"  , "5.7.0", ["libnetsnmpagent.a", "libnetsnmphelpers.a", "libnetsnmpmibs.a", "libnetsnmp.a"]),
+    ("libexpat" , "2.0.1", ["libexpat.a"])
+]
+
+# [def*]
+# e.g. ['-Dprint_msg=printf', '-D_SELF_DEBUG_']
+custom_defs = [
+                    '-Dprint_msg=printf',
+                    '-Derr_msg=printf'
+              ]
+
+# [(var, value)*]
+# e.g. [ ('WITHOUT_DB_IMPORT', 'TRUE'), ('SUPPORT_MYSQL', 'TRUE') ]
+custom_vars = [
+                    ('WITHOUT_IMPORT', 'TRUE'),
+                    ('WITHOUT_NM', 'TRUE')
+              ]
+
+# [include_path*]
+# e.g. ['./include', '/home/tonybai/.include']
+custom_includes = [
+                    './include'
+                  ]
+
+# [(lib_path, [archives])*]
+# e.g. [('/home/tonybai/.lib', ['libfoo.a', 'libbar.so']), ('.libs', ['libzoo.a'])]
+custom_libs = [
+                    ('.libs', ['libfoo.a']),
+                    ('', ['libzoo.so'])
+              ]
+
+# [(lib_path, [archives])*]
+# e.g. [('', ['libpthread.so', 'libm.so'])]
+system_libs = [
+                    ('', ['libpthread.so', 'libm.so']),
+                    ('/home/tonybai/newlib', ['libsocket-modify.so'])
+              ]
+</pre>
+
