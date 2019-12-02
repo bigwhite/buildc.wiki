@@ -147,8 +147,9 @@ setup.py       安装和卸载脚本
 * 卸载方法 执行setup.py uninstall [--prefix=INSTALL_PATH]接口（如果卸载默认路径下的buildc，则需要root权限)
 
 ==使用方法 ==
-参见xx。
 
+*[]()
+*[使用buildc进行工程构](https://github.com/bigwhite/buildc/wiki/%E4%BD%BF%E7%94%A8buildc%E8%BF%9B%E8%A1%8C%E5%B7%A5%E7%A8%8B%E6%9E%84%E5%BB%BA)
 
 ==其他==
 
