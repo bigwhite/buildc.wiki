@@ -83,7 +83,9 @@ http://10.10.0.156:6667/bar
 * 如果.buildc.rc发生变化，可以通过buildc cache upgrade更新本地的.buildc.repository文件;
 * 通过buildc cache remove可以删除本地的.buildc.repository文件。
 
-## 项目配置与构建
+== 3. 项目配置与构建 == 
+
+=== a) 项目配置 === 
 
 接下来我们来为每个要使用buildc进行构建的项目做一些相关配置。
 
@@ -143,5 +145,43 @@ system_libs = [
                     ('', ['libpthread.so', 'libm.so']),
                     ('/home/tonybai/newlib', ['libsocket-modify.so'])
               ]
+</pre>
+
+用户需要根据自己项目的情况在buildc.cfg中对项目进行相关配置。
+
+=== b) 项目构建 === 
+
+在配置完buildc.cfg后，我们执行下面命令生成一份针对该项目的Make.rules：
+
+<pre>
+$ buildc config make
+
+===>Begin build library [libexpat 2.0.1]
+library [libexpat 2.0.1] does not exist!
+Checkout [http://10.10.0.156:6666/foo/libexpat/2.0.1/x86_64_linux]...
+Checkout [http://10.10.0.156:6666/foo/libexpat/2.0.1/x86_64_linux] OK!
+<=== End build library [libexpat 2.0.1]
+
+===>Begin build library [libevent 2.0.10]
+library [libevent 2.0.10] does not exist!
+Checkout [http://10.10.0.156:6666/foo/libevent/2.0.10/x86_64_linux]...
+Checkout [http://10.10.0.156:6666/foo/libevent/2.0.10/x86_64_linux] OK!
+<=== End build library [libevent 2.0.10]
+
+Can not found Make.rules in current directory!
+Generate [./Make.rules] ...
+Config [./Make.rules] ...
+Config [./Make.rules] OK!
+Generate [./Make.rules] OK!
+Buildc config make OK!
+
+</pre>
+
+这个命令不仅会在项目顶层目录下生成Make.rules文件，同时还会将项目在buildc.cfg中配置的依赖库从远程下载到本地，缓存在$HOME/buildc_libs中。
+
+现在你就可以执行make来构建您的项目了。
+
+<pre>
+$ make
 </pre>
 
