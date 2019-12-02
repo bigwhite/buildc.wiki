@@ -1,0 +1,33 @@
+== 1. 初始化工作环境 ==  
+
+第一次使用buildc，需要在用户HOME路径下初始化buildc的工作环境，初始化后，该用户下的所有工程便可以共享buildc的工作环境了。如果你已经完成了buildc的工作环境的初始化，那么可以跳过这一步。
+
+执行下面命令完成buildc工作环境的初始化：
+
+<pre>
+$ buildc init
+Copy /usr/share/buildc/templates/buildc.rc.in to /home/tonybai/.buildc.rc OK!
+Please config /home/tonybai/.buildc.rc before you use other buildc commands!
+</pre>
+
+执行完上述命令后，buildc会创建$HOME/.buildc.rc文件，其初始内容如下：
+
+<pre>
+
+# -*- python -*-
+# ex: set syntax=python:
+
+#repository descriptions - (url, local_cache_path, [(libname, libversion, file_to_validate)*])
+
+foo_repository = ('svn://10.10.0.156:6666/foo', '~/.buildc_libs/foo')
+
+bar_repository = ('svn://10.10.0.156:6667/bar', '~/.buildc_libs/bar')
+
+external_repositories = [
+                            foo_repository,
+                            bar_repository
+                        ]
+</pre>
+
+.buildc.rc主要用于配置该工作环境可能需要使用到的外部依赖仓库的信息，这些仓库信息逐一按照指定格式定义后，再放入external_repositories中即可。
+
